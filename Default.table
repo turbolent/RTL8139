@@ -1,0 +1,13 @@
+"Title" = "RTL8139";
+"Family" = "Network";
+"Location" = "";
+"Instance" = "0";
+"Version" = "3.6";
+"Driver Name" = "RTL8139";
+"Driver Version" = "RTL8139 3.6";
+"Class Names" = "RTL8139";
+"Server Name" = "RTL8139";
+"Bus Type" = "PCI";
+"Share IRQ Levels" = "YES";
+"Share IRQs" = "YES";
+"Auto Detect IDs" = "0x813910ec 0x813810ec 0x12111113 0x13601500 0x13604033 0x13001186 0x13401186 0xab0613d1 0xa1171259 0xa11e1259 0xab0614ea 0xab0714ea 0x123411db 0x91301432 0x101202ac 0x0106018a 0x1211126c 0x81391743 0x8139021b 0xab0616ec";
