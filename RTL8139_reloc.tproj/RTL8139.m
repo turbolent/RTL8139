@@ -830,16 +830,23 @@ static const RTL8139PCIId gRTL8139PCIIds[] = {
 {
     ns_time_t startTime;
     ns_time_t currentTime;
+    unsigned int polls;
 
     outb(ioaddr + RTL8139_HLTCLK, RTL8139_HLTCLK_RUN);
     outb(ioaddr + RTL8139_CHIP_CMD, RTL8139_CMD_RESET);
     IOGetTimestamp(&startTime);
+    polls = 0;
     while (inb(ioaddr + RTL8139_CHIP_CMD) & RTL8139_CMD_RESET) {
         IOGetTimestamp(&currentTime);
-        if ((currentTime - startTime) > RTL8139_RESET_TIMEOUT_NS) {
+        /* A backward or stalled clock must not underflow or spin forever. */
+        if ((currentTime >= startTime &&
+             (currentTime - startTime) >= RTL8139_RESET_TIMEOUT_NS) ||
+            polls >= RTL8139_RESET_MAX_POLLS) {
             IOLog("%s: chip reset timed out\n", [self name]);
             return NO;
         }
+        polls++;
+        IOSleep(RTL8139_RESET_POLL_MS);
     }
 
     outw(ioaddr + RTL8139_INTR_MASK, 0x0000);

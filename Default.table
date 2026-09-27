@@ -2,9 +2,9 @@
 "Family" = "Network";
 "Location" = "";
 "Instance" = "0";
-"Version" = "3.6";
+"Version" = "3.7";
 "Driver Name" = "RTL8139";
-"Driver Version" = "RTL8139 3.6";
+"Driver Version" = "RTL8139 3.7";
 "Class Names" = "RTL8139";
 "Server Name" = "RTL8139";
 "Bus Type" = "PCI";

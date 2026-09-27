@@ -3,7 +3,7 @@
 #define _RTL8139_HW_H_
 
 #define RTL8139_NUM_TX_DESC     4
-#define RTL8139_DRIVER_REVISION "3.6"
+#define RTL8139_DRIVER_REVISION "3.7"
 
 #define RTL8139_MAC0                     0x00
 #define RTL8139_MAR0                     0x08
@@ -152,6 +152,9 @@
 #define RTL8139_INTR_MAX_SERVICE            16
 #define RTL8139_RX_RESTART_FULL_RESET_LIMIT 2
 #define RTL8139_RESET_TIMEOUT_NS            100000000
+#define RTL8139_RESET_POLL_MS               1
+#define RTL8139_RESET_MAX_POLLS                                            \
+    (RTL8139_RESET_TIMEOUT_NS / (RTL8139_RESET_POLL_MS * 1000000))
 #define RTL8139_AUTONEG_TIMEOUT_MS          3000
 #define RTL8139_TX_TIMEOUT_MS               3000
 
